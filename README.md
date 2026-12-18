@@ -11,7 +11,7 @@ Open [`examples/physics-sample-quiz.html`](examples/physics-sample-quiz.html) in
 - Shows one question at a time with lettered answer buttons (A–E), and optional line graphs drawn from data
 - Checks the answer instantly, then explains **every** choice: the worked solution for the correct one, and the specific mistake behind each wrong one
 - **Redo this question** button for misclicks
-- **Flag for review** button (or press F) to mark questions to revisit, with a **Show only flagged** filter; flagged questions get an orange dot in the grid
+- SAT-style **flag icon** next to the question number (or press F) to mark questions to revisit, with a **Show only flagged** filter; flagged questions get an orange dot in the grid
 - Numbered question grid colored by result, plus **Next unanswered**, **Show only missed**, **Retry missed** and **Start over**
 - Running score and a per-topic breakdown
 - Keyboard shortcuts: ← / → to move between questions, A–E to answer, F to flag

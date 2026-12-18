@@ -59,7 +59,9 @@ figure svg{display:block;width:100%;height:auto}
 .grid button.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
 .grid button.cur{outline:3px solid var(--acc);outline-offset:1px}
 .grid button{position:relative}.grid button.flag::after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#f4a100;box-shadow:0 0 0 1.5px var(--bg)}
-#flag[aria-pressed=true]{background:#f4a100;border-color:#f4a100;color:#111}
+.qh{display:flex;align-items:center;gap:6px;margin-bottom:10px}.qh h2{margin:0}
+#flag{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--ink);opacity:.55}
+#flag:hover{opacity:1;background:var(--soft)}#flag[aria-pressed=true]{opacity:1;color:#f4a100}#flag[aria-pressed=true] path{fill:#f4a100}
 .topics{margin-top:18px;display:grid;gap:6px;font-size:14px}
 .topics div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
@@ -71,12 +73,12 @@ figure svg{display:block;width:100%;height:auto}
 <main class="wrap">
 <section>
 <p class="sec" id="qSec"></p>
-<h2 id="qTitle">Question 1</h2>
+<div class="qh"><h2 id="qTitle">Question 1</h2><button id="flag" aria-pressed="false" aria-label="Flag for review" title="Flag for review (F)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button></div>
 <p class="qtext" id="qText"></p>
 <div id="qFig"></div>
 <div class="fb" id="fb"></div>
 <div class="opts" id="opts"></div>
-<div class="nav"><button id="prev">← Previous</button><button id="next" class="pri">Next →</button><button id="nextUn">Next unanswered</button><button id="flag" aria-pressed="false">Flag for review</button><button id="redo" hidden>Redo this question</button></div>
+<div class="nav"><button id="prev">← Previous</button><button id="next" class="pri">Next →</button><button id="nextUn">Next unanswered</button><button id="redo" hidden>Redo this question</button></div>
 </section>
 <aside class="side">
 <h3>Questions</h3>
@@ -122,7 +124,7 @@ function show(i){cur=i;const q=Q[i];const a=st[q.n];const r=right(q);
  $('opts').innerHTML=q.opts.map((o,j)=>{const l=L[j];let c='',tag='';if(a){if(l===r){c='ok';tag='Correct answer'}else if(l===a){c='bad';tag='Your answer'}}
   return `<button class="opt ${c}" data-l="${l}" ${a?'disabled':''}><span class="L">${l}</span><span class="t">${esc(o.t)}${tag?`<span class="tag">${tag}</span>`:''}</span><span class="e">${esc(o.e)}</span></button>`}).join('');
  const fb=$('fb');if(a){const ok=a===r;fb.className='fb '+(ok?'ok':'bad');fb.textContent=ok?'Correct! Read why each other choice is wrong below.':`Not quite. The correct answer is ${r}. Each choice is explained below.`}else{fb.className='fb';fb.textContent=''}
- $('flag').setAttribute('aria-pressed',!!fl[q.n]);$('flag').textContent=fl[q.n]?'Flagged':'Flag for review';$('redo').hidden=!a;$('prev').disabled=i===0;$('next').disabled=i===Q.length-1;grid();stats()}
+ $('flag').setAttribute('aria-pressed',!!fl[q.n]);$('flag').setAttribute('aria-label',fl[q.n]?'Remove flag':'Flag for review');$('flag').title=fl[q.n]?'Flagged (F to remove)':'Flag for review (F)';$('redo').hidden=!a;$('prev').disabled=i===0;$('next').disabled=i===Q.length-1;grid();stats()}
 $('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[Q[cur].n]=b.dataset.l;save();show(cur)});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 $('prev').onclick=()=>{if(cur>0)show(cur-1);window.scrollTo(0,0)};
