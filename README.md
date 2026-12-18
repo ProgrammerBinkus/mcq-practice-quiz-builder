@@ -4,6 +4,8 @@ A Claude skill that turns sample questions, an old practice test, or a list of u
 
 Open [`examples/physics-sample-quiz.html`](examples/physics-sample-quiz.html) in a browser to see the result.
 
+![A practice quiz in progress, showing a question with five answer choices, the numbered question grid and the score](docs/quiz-screenshot.png)
+
 ## What the quiz page does
 
 - Shows one question at a time with lettered answer buttons (A–E), and optional line graphs drawn from data
