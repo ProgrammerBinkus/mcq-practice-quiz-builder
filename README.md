@@ -17,6 +17,10 @@ Open [`examples/physics-sample-quiz.html`](examples/physics-sample-quiz.html) in
 - Saves progress in the browser's local storage
 - One self-contained HTML file, with light and dark themes
 
+After you answer, the correct choice turns green and yours turns red if it was wrong. Each choice then shows why it is right, or which mistake leads to it:
+
+![Answer explanations after a wrong answer: the correct choice is marked green with its worked reasoning, the chosen wrong answer is marked red, and every other choice explains the mistake behind it](docs/answer-explanations.png)
+
 ## Repository layout
 
 ```
