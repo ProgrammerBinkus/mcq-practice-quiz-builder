@@ -9,7 +9,7 @@ Turns either (a) sample questions / an old practice test, or (b) a prompt naming
 
 - one question at a time, lettered answer buttons (A–E), instant right/wrong feedback
 - after answering, **every** choice shows an explanation: the correct one gets the worked reasoning, each wrong one names the specific mistake that produces it
-- "Redo this question" for misclicks, numbered question grid (green/red), "Next unanswered", "Show only missed", "Retry missed", "Start over"
+- "Redo this question" for misclicks, "Flag for review" (F key) with a "Show only flagged" filter, numbered question grid (green/red, orange dot when flagged), "Next unanswered", "Show only missed", "Retry missed", "Start over"
 - score and a "By topic" breakdown, keyboard shortcuts, progress saved in the browser
 - optional line graphs (position/velocity-time style) drawn as SVG from data
 

@@ -58,6 +58,8 @@ figure svg{display:block;width:100%;height:auto}
 .grid button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
 .grid button.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
 .grid button.cur{outline:3px solid var(--acc);outline-offset:1px}
+.grid button{position:relative}.grid button.flag::after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#f4a100;box-shadow:0 0 0 1.5px var(--bg)}
+#flag[aria-pressed=true]{background:#f4a100;border-color:#f4a100;color:#111}
 .topics{margin-top:18px;display:grid;gap:6px;font-size:14px}
 .topics div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
@@ -74,12 +76,13 @@ figure svg{display:block;width:100%;height:auto}
 <div id="qFig"></div>
 <div class="fb" id="fb"></div>
 <div class="opts" id="opts"></div>
-<div class="nav"><button id="prev">← Previous</button><button id="next" class="pri">Next →</button><button id="nextUn">Next unanswered</button><button id="redo" hidden>Redo this question</button></div>
+<div class="nav"><button id="prev">← Previous</button><button id="next" class="pri">Next →</button><button id="nextUn">Next unanswered</button><button id="flag" aria-pressed="false">Flag for review</button><button id="redo" hidden>Redo this question</button></div>
 </section>
 <aside class="side">
 <h3>Questions</h3>
 <div class="grid" id="grid"></div>
 <label><input type="checkbox" id="missedOnly"> Show only missed questions</label>
+<label><input type="checkbox" id="flaggedOnly"> Show only flagged questions (<span id="fCount">0</span>)</label>
 <div class="row"><button id="retryMissed">Retry missed</button><button id="reset">Start over</button></div>
 <p class="note" id="msg"></p>
 <h3 style="margin-top:18px">By topic</h3>
@@ -92,6 +95,7 @@ const Q=__DATA__;
 const KEY='__KEY__';
 let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 let cur=0;
+const FK=KEY+'-flags';let fl={};try{fl=JSON.parse(localStorage.getItem(FK)||'{}')}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -110,25 +114,26 @@ function graph(f){
 function stats(){const v=Object.keys(st);const c=v.filter(n=>st[n]===right(Q[n-1])).length;$('sScore').textContent=c;$('sDone').textContent=v.length+'/'+Q.length;$('sPct').textContent=v.length?Math.round(100*c/v.length)+'%':'–';
  const secs=[...new Set(Q.map(q=>q.sec))];
  $('topics').innerHTML=secs.map(s=>{const qs=Q.filter(q=>q.sec===s);const a=qs.filter(q=>st[q.n]);const c=a.filter(q=>st[q.n]===right(q)).length;return `<div><span>${esc(s)}</span><b>${c}/${qs.length}</b><span class="bar"><i style="width:${100*c/qs.length}%"></i></span></div>`}).join('')}
-function visible(){return $('missedOnly').checked?Q.filter(q=>st[q.n]&&st[q.n]!==right(q)):Q}
-function grid(){$('grid').innerHTML=visible().map(q=>{const a=st[q.n];const cls=a?(a===right(q)?'ok':'bad'):'';return `<button data-i="${q.n-1}" class="${cls}${q.n-1===cur?' cur':''}" aria-label="Question ${q.n}">${q.n}</button>`}).join('')||'<span class="note">No missed questions yet.</span>'}
+function visible(){let v=Q;if($('missedOnly').checked)v=v.filter(q=>st[q.n]&&st[q.n]!==right(q));if($('flaggedOnly').checked)v=v.filter(q=>fl[q.n]);$('fCount').textContent=Object.keys(fl).length;return v}
+function grid(){$('grid').innerHTML=visible().map(q=>{const a=st[q.n];const cls=a?(a===right(q)?'ok':'bad'):'';return `<button data-i="${q.n-1}" class="${cls}${q.n-1===cur?' cur':''}${fl[q.n]?' flag':''}" aria-label="Question ${q.n}">${q.n}</button>`}).join('')||'<span class="note">No questions match these filters.</span>'}
 function show(i){cur=i;const q=Q[i];const a=st[q.n];const r=right(q);
  $('qSec').textContent=q.sec;$('qTitle').textContent='Question '+q.n;$('qText').textContent=q.text;$('qFig').innerHTML=q.fig?graph(q.fig):'';
  $('opts').className='opts'+(a?' done':'');
  $('opts').innerHTML=q.opts.map((o,j)=>{const l=L[j];let c='',tag='';if(a){if(l===r){c='ok';tag='Correct answer'}else if(l===a){c='bad';tag='Your answer'}}
   return `<button class="opt ${c}" data-l="${l}" ${a?'disabled':''}><span class="L">${l}</span><span class="t">${esc(o.t)}${tag?`<span class="tag">${tag}</span>`:''}</span><span class="e">${esc(o.e)}</span></button>`}).join('');
  const fb=$('fb');if(a){const ok=a===r;fb.className='fb '+(ok?'ok':'bad');fb.textContent=ok?'Correct! Read why each other choice is wrong below.':`Not quite. The correct answer is ${r}. Each choice is explained below.`}else{fb.className='fb';fb.textContent=''}
- $('redo').hidden=!a;$('prev').disabled=i===0;$('next').disabled=i===Q.length-1;grid();stats()}
+ $('flag').setAttribute('aria-pressed',!!fl[q.n]);$('flag').textContent=fl[q.n]?'Flagged':'Flag for review';$('redo').hidden=!a;$('prev').disabled=i===0;$('next').disabled=i===Q.length-1;grid();stats()}
 $('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[Q[cur].n]=b.dataset.l;save();show(cur)});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 $('prev').onclick=()=>{if(cur>0)show(cur-1);window.scrollTo(0,0)};
 $('next').onclick=()=>{if(cur<Q.length-1)show(cur+1);window.scrollTo(0,0)};
 $('nextUn').onclick=()=>{for(let k=1;k<=Q.length;k++){const j=(cur+k)%Q.length;if(!st[Q[j].n]){show(j);window.scrollTo(0,0);return}}$('msg').textContent='Every question is answered.'};
 $('redo').onclick=()=>{delete st[Q[cur].n];save();$('msg').textContent='';show(cur);const b=$('opts').querySelector('button');if(b)b.focus()};
-$('missedOnly').onchange=grid;
+$('missedOnly').onchange=grid;$('flaggedOnly').onchange=grid;
+$('flag').onclick=()=>{const n=Q[cur].n;if(fl[n])delete fl[n];else fl[n]=1;try{localStorage.setItem(FK,JSON.stringify(fl))}catch(e){}show(cur)};
 $('retryMissed').onclick=()=>{const m=Q.filter(q=>st[q.n]&&st[q.n]!==right(q));m.forEach(q=>delete st[q.n]);save();$('missedOnly').checked=false;$('msg').textContent=m.length?`Cleared ${m.length} missed question${m.length>1?'s':''} to try again.`:'Nothing missed to retry.';show(m.length?m[0].n-1:cur)};
 let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Tap again to confirm';setTimeout(()=>{armed=false;$('reset').textContent='Start over'},3000);return}st={};save();armed=false;$('reset').textContent='Start over';$('msg').textContent='Progress cleared.';show(0)};
-document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else{const k=e.key.toUpperCase();const b=[...$('opts').children].find(x=>x.dataset.l===k);if(b)b.click()}});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key==='f'||e.key==='F')$('flag').click();else{const k=e.key.toUpperCase();const b=[...$('opts').children].find(x=>x.dataset.l===k);if(b)b.click()}});
 show(0);
 }
 </script>
