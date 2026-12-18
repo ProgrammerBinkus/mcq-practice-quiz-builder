@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics sample quiz</title>
+<meta name="claude:search" content="A 12-question multiple-choice practice quiz covering Motion in one dimension. Answer with lettered buttons, get instant feedback with an explanation for every choice, redo any question, and track a score and per-topic results, like an online practice test.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f14);--ink:light-dark(#0b0b10,#eef0f4);--soft:light-dark(#f2f3f6,#1a1d25);--line:light-dark(#d9dbe1,#2c303b);--acc:#2747d6;--ok:light-dark(#0f8a4f,#3ccf86);--bad:light-dark(#d2352b,#ff6b5e);--okbg:light-dark(#e3f5ec,#123222);--badbg:light-dark(#fde7e5,#3a1614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--acc);color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding-block:22px 18px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0;font-weight:800}
+header p{margin:6px 0 0;font-size:15px;opacity:.9}
+.stats{display:flex;gap:22px;font-size:14px}
+.stats b{display:block;font-size:28px;line-height:1.1;font-weight:800}
+</style>
+<header><div class="wrap"><div><h1>Physics sample quiz</h1><p>12 questions, 1 point each. Use g = 10 m/s² throughout.</p></div>
+<div class="stats"><div><b id="sScore">0</b>points</div><div><b id="sDone">0/12</b>answered</div><div><b id="sPct">–</b>score</div></div></div></header>
+<style>
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;padding-block:22px 40px}
+@media(max-width:860px){main.wrap{grid-template-columns:minmax(0,1fr)}}
+.sec{font-size:13px;font-weight:600;color:var(--acc);margin:0 0 4px}
+:root[data-theme=dark] .sec{color:#8fa3ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sec{color:#8fa3ff}}
+h2{margin:0 0 10px;font-size:22px;font-weight:800}
+.qtext{font-size:18px;margin:0 0 14px;max-width:70ch}
+figure{margin:0 0 16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:520px}
+figcaption{font-size:14px;font-weight:600;margin-bottom:4px}
+figure svg{display:block;width:100%;height:auto}
+.opts{display:grid;gap:8px;margin:0 0 14px}
+.opt{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--soft);min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt .L{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-weight:800;background:var(--bg)}
+.opt .t{padding-top:4px;font-weight:600}
+.opt .e{grid-column:2;font-size:15px;font-weight:400;line-height:1.45;display:none}
+.opt:disabled{cursor:default}
+.done .opt .e{display:block}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .L{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .L{background:var(--bad);color:#fff}
+.tag{font-size:12px;font-weight:800;margin-left:8px;color:var(--ok)}.opt.bad .tag{color:var(--bad)}
+.fb{font-weight:700;padding:10px 14px;border-radius:8px;margin-bottom:12px;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}.fb.bad{display:block;background:var(--badbg);color:var(--bad)}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav button,.side .row button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;font-weight:600}
+.nav button.pri{background:var(--ink);color:var(--bg)}
+.nav button:disabled{opacity:.4;cursor:default}
+#redo{border-color:var(--bad);color:var(--bad)}
+.side h3{margin:0 0 8px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:5px}
+.grid button{height:40px;border-radius:7px;border:1px solid var(--line);background:var(--soft);font-size:13px;font-weight:600;padding:0}
+.grid button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.grid button.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.grid button.cur{outline:3px solid var(--acc);outline-offset:1px}
+.topics{margin-top:18px;display:grid;gap:6px;font-size:14px}
+.topics div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.side label{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:15px;min-height:32px}
+.side input{width:20px;height:20px}
+.side .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.note{font-size:14px;opacity:.75}
+</style>
+<main class="wrap">
+<section>
+<p class="sec" id="qSec"></p>
+<h2 id="qTitle">Question 1</h2>
+<p class="qtext" id="qText"></p>
+<div id="qFig"></div>
+<div class="fb" id="fb"></div>
+<div class="opts" id="opts"></div>
+<div class="nav"><button id="prev">← Previous</button><button id="next" class="pri">Next →</button><button id="nextUn">Next unanswered</button><button id="redo" hidden>Redo this question</button></div>
+</section>
+<aside class="side">
+<h3>Questions</h3>
+<div class="grid" id="grid"></div>
+<label><input type="checkbox" id="missedOnly"> Show only missed questions</label>
+<div class="row"><button id="retryMissed">Retry missed</button><button id="reset">Start over</button></div>
+<p class="note" id="msg"></p>
+<h3 style="margin-top:18px">By topic</h3>
+<div class="topics" id="topics"></div>
+</aside>
+</main>
+<script>
+{
+const Q=[{"n": 1, "sec": "Motion in one dimension", "text": "A car moves at a constant 15 m/s for 4.0 s, then speeds up at 2.0 m/s² in the same direction for 5.0 s. What is its total displacement?", "fig": null, "opts": [{"t": "185 m", "e": "This uses at² = 50 m instead of ½at² = 25 m for the extra distance from acceleration.", "c": false}, {"t": "160 m", "e": "First 4 s: 15 × 4 = 60 m. Next 5 s: 15(5) + ½(2)(5²) = 75 + 25 = 100 m. Total = 160 m.", "c": true}, {"t": "135 m", "e": "This uses 15 × 5 = 75 m for the second part and drops the ½at² term, ignoring that the car speeds up.", "c": false}, {"t": "100 m", "e": "This is only the distance during the accelerating part; the 60 m covered at constant speed is missing.", "c": false}, {"t": "60 m", "e": "This is only the constant-speed part; the 5 s of acceleration also moves the car.", "c": false}]}, {"n": 2, "sec": "Motion in one dimension", "text": "A cyclist rides 600 m east in 100 s, then 800 m north in 150 s. What is the magnitude of the cyclist's average velocity for the whole trip?", "fig": null, "opts": [{"t": "10 m/s", "e": "This divides the 1000 m displacement by only the first leg's 100 s instead of the whole 250 s.", "c": false}, {"t": "6.0 m/s", "e": "600/100 is only the speed during the first leg.", "c": false}, {"t": "5.6 m/s", "e": "1400 m / 250 s is the average speed, which uses total path length, not displacement.", "c": false}, {"t": "5.3 m/s", "e": "800/150 is only the speed during the second leg.", "c": false}, {"t": "4.0 m/s", "e": "Displacement = √(600² + 800²) = 1000 m; total time = 250 s; 1000/250 = 4.0 m/s.", "c": true}]}, {"n": 3, "sec": "Motion in one dimension", "text": "A ball is thrown straight up at 20 m/s. How long until it returns to the launch point?", "fig": null, "opts": [{"t": "20 s", "e": "This divides 20 m/s by 1 instead of by g = 10 m/s².", "c": false}, {"t": "8.0 s", "e": "This doubles the round trip again; the ball rises for 2 s and falls for 2 s.", "c": false}, {"t": "4.0 s", "e": "Time to the top is v/g = 20/10 = 2.0 s; the trip down takes the same time, so 4.0 s total.", "c": true}, {"t": "2.0 s", "e": "That is only the time to reach the top.", "c": false}, {"t": "1.0 s", "e": "This would be the time for a 10 m/s launch to reach the top.", "c": false}]}, {"n": 4, "sec": "Motion in one dimension", "text": "For the ball in the previous question (thrown up at 20 m/s), what is its maximum height?", "fig": null, "opts": [{"t": "200 m", "e": "This uses v²/2 and leaves out g altogether.", "c": false}, {"t": "80 m", "e": "This uses v × total time (20 × 4), which assumes the ball keeps its launch speed the whole way.", "c": false}, {"t": "40 m", "e": "This uses v²/g and forgets the factor of 2.", "c": false}, {"t": "20 m", "e": "h = v²/(2g) = 400/20 = 20 m.", "c": true}, {"t": "10 m", "e": "This is half the correct height; it divides by 4g instead of 2g.", "c": false}]}, {"n": 5, "sec": "Motion in one dimension", "text": "A ball is thrown straight upward. While it is still rising and slowing down, what are the directions of its velocity and its acceleration?", "fig": null, "opts": [{"t": "Velocity up, acceleration up", "e": "An upward acceleration would make the ball speed up as it rises, but it is slowing down.", "c": false}, {"t": "Velocity up, acceleration zero", "e": "Gravity acts the whole time, so the acceleration is never zero in flight.", "c": false}, {"t": "Velocity zero, acceleration down", "e": "Velocity is zero only at the very top, not while the ball is still rising.", "c": false}, {"t": "Velocity up, acceleration down", "e": "It moves upward, so velocity is up; gravity always gives a downward acceleration of g.", "c": true}, {"t": "Velocity down, acceleration down", "e": "The ball is still rising, so its velocity is upward.", "c": false}]}, {"n": 6, "sec": "Motion in one dimension", "text": "A stone is dropped from rest and falls for 3.0 s. How far does it fall?", "fig": null, "opts": [{"t": "90 m", "e": "This uses gt² and forgets the ½.", "c": false}, {"t": "45 m", "e": "d = ½gt² = ½(10)(3²) = 45 m.", "c": true}, {"t": "30 m", "e": "30 m/s is the stone's speed after 3 s (gt), not the distance.", "c": false}, {"t": "15 m", "e": "This uses ½gt and forgets to square the time.", "c": false}, {"t": "5.0 m", "e": "This is only the distance fallen in the first second.", "c": false}]}, {"n": 7, "sec": "Motion in one dimension", "text": "An object starts from rest with constant acceleration and moves 4.0 m during the first second. How far does it move during the third second (from t = 2 s to t = 3 s)?", "fig": null, "opts": [{"t": "36 m", "e": "36 m is the total distance after 3 s, not the distance during the third second alone.", "c": false}, {"t": "20 m", "e": "4 = ½a(1²) gives a = 8 m/s². x(3) = ½(8)(9) = 36 m and x(2) = 16 m, so the third second covers 20 m.", "c": true}, {"t": "16 m", "e": "16 m is the position at t = 2 s.", "c": false}, {"t": "12 m", "e": "This assumes distance grows linearly (4 m per second), which is only true at constant speed.", "c": false}, {"t": "8.0 m", "e": "8 m/s² is the acceleration, not a distance.", "c": false}]}, {"n": 8, "sec": "Motion in one dimension", "text": "Objects A and B start from rest with the same constant acceleration. B accelerates for three times as long as A. Compared with A, how far does B travel?", "fig": null, "opts": [{"t": "9 times as far", "e": "With d = ½at², tripling t multiplies d by 3² = 9.", "c": true}, {"t": "√3 times as far", "e": "Distance grows faster than time, not slower.", "c": false}, {"t": "3 times as far", "e": "That is the ratio of final speeds (v = at), not distances.", "c": false}, {"t": "27 times as far", "e": "Distance depends on t², not t³.", "c": false}, {"t": "The same distance", "e": "B accelerates longer, so it must go farther.", "c": false}]}, {"n": 9, "sec": "Motion in one dimension", "text": "A car moving at 25 m/s brakes uniformly and stops in 50 m. What is the magnitude of its acceleration?", "fig": null, "opts": [{"t": "25 m/s²", "e": "This confuses the initial speed with the acceleration.", "c": false}, {"t": "12.5 m/s²", "e": "This uses v²/d and forgets the 2 in v² = 2ad.", "c": false}, {"t": "6.25 m/s²", "e": "v² = 2ad, so a = 25²/(2 × 50) = 625/100 = 6.25 m/s².", "c": true}, {"t": "2.0 m/s²", "e": "50/25 has units of seconds, not an acceleration.", "c": false}, {"t": "0.50 m/s²", "e": "Dividing speed by distance does not give acceleration.", "c": false}]}, {"n": 10, "sec": "Motion in one dimension", "text": "With the same braking acceleration, how far would the car in the previous question need to stop from 50 m/s?", "fig": null, "opts": [{"t": "50 m", "e": "A faster car cannot stop in the same distance with the same braking.", "c": false}, {"t": "71 m", "e": "This multiplies by √2; distance grows with v², not √v.", "c": false}, {"t": "100 m", "e": "This assumes distance is proportional to speed, but it depends on speed squared.", "c": false}, {"t": "200 m", "e": "Stopping distance = v²/(2a) is proportional to v². Doubling v multiplies the distance by 4: 4 × 50 = 200 m.", "c": true}, {"t": "400 m", "e": "This multiplies by 8; doubling speed only multiplies the distance by 2² = 4.", "c": false}]}, {"n": 11, "sec": "Motion in one dimension", "text": "An elevator is moving downward at 8.0 m/s. Two seconds later it is still moving downward, at 2.0 m/s. What is its average acceleration?", "fig": null, "opts": [{"t": "3.0 m/s², upward", "e": "Taking up as positive, Δv = (−2) − (−8) = +6 m/s over 2 s, so a = +3 m/s² (upward). It slows a downward motion, so it points up.", "c": true}, {"t": "5.0 m/s², downward", "e": "This adds the speeds (8 + 2 = 10) instead of subtracting them, and gets the direction wrong.", "c": false}, {"t": "5.0 m/s², upward", "e": "The change in velocity is 6 m/s, not 10 m/s.", "c": false}, {"t": "4.0 m/s², downward", "e": "This divides only the initial speed by the time and gets the direction wrong.", "c": false}, {"t": "3.0 m/s², downward", "e": "A downward acceleration would make a downward-moving elevator speed up, but it is slowing.", "c": false}]}, {"n": 12, "sec": "Motion in one dimension", "text": "Which of the following situations is possible?", "fig": null, "opts": [{"t": "An object moves with constant velocity while its acceleration is nonzero.", "e": "Any nonzero acceleration changes the velocity, so the velocity could not stay constant.", "c": false}, {"t": "An object has a constant nonzero acceleration, but its velocity never changes.", "e": "A nonzero acceleration always changes the velocity over time.", "c": false}, {"t": "An object moves in a circle at constant speed with zero acceleration.", "e": "Turning changes the direction of velocity, which requires a (centripetal) acceleration.", "c": false}, {"t": "An object speeds up while its acceleration is zero.", "e": "Speeding up means velocity changes, which requires an acceleration.", "c": false}, {"t": "An object has zero velocity at an instant but a nonzero acceleration.", "e": "A ball at the top of its flight is momentarily at rest, but gravity still accelerates it at g.", "c": true}]}];
+const KEY='physics-sample';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+let cur=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const L='ABCDE';
+const right=q=>L[q.opts.findIndex(o=>o.c)];
+function graph(f){
+ const W=480,H=260,ml=50,mr=16,mt=12,mb=40,pw=W-ml-mr,ph=H-mt-mb;
+ const X=x=>ml+x/f.xmax*pw, Y=y=>mt+(f.ymax-y)/(f.ymax-f.ymin)*ph;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(f.title)}">`;
+ for(let x=0;x<=f.xmax+1e-9;x+=f.xs)s+=`<line x1="${X(x)}" y1="${mt}" x2="${X(x)}" y2="${mt+ph}" stroke="var(--line)"/><text x="${X(x)}" y="${Y(f.ymin)+18}" font-size="13" text-anchor="middle" fill="currentColor">${x}</text>`;
+ for(let y=f.ymin;y<=f.ymax+1e-9;y+=f.ys)s+=`<line x1="${ml}" y1="${Y(y)}" x2="${ml+pw}" y2="${Y(y)}" stroke="var(--line)"/><text x="${ml-8}" y="${Y(y)+4}" font-size="13" text-anchor="end" fill="currentColor">${y}</text>`;
+ s+=`<line x1="${ml}" y1="${Y(0)}" x2="${ml+pw}" y2="${Y(0)}" stroke="currentColor" stroke-width="1.5"/><line x1="${ml}" y1="${mt}" x2="${ml}" y2="${mt+ph}" stroke="currentColor" stroke-width="1.5"/>`;
+ s+=`<polyline points="${f.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/>`;
+ s+=`<text x="${ml+pw/2}" y="${H-4}" font-size="13" text-anchor="middle" fill="currentColor">${esc(f.xl)}</text><text x="14" y="${mt+ph/2}" font-size="13" text-anchor="middle" fill="currentColor" transform="rotate(-90 14 ${mt+ph/2})">${esc(f.yl)}</text></svg>`;
+ return `<figure><figcaption>${esc(f.title)}</figcaption>${s}</figure>`}
+function stats(){const v=Object.keys(st);const c=v.filter(n=>st[n]===right(Q[n-1])).length;$('sScore').textContent=c;$('sDone').textContent=v.length+'/'+Q.length;$('sPct').textContent=v.length?Math.round(100*c/v.length)+'%':'–';
+ const secs=[...new Set(Q.map(q=>q.sec))];
+ $('topics').innerHTML=secs.map(s=>{const qs=Q.filter(q=>q.sec===s);const a=qs.filter(q=>st[q.n]);const c=a.filter(q=>st[q.n]===right(q)).length;return `<div><span>${esc(s)}</span><b>${c}/${qs.length}</b><span class="bar"><i style="width:${100*c/qs.length}%"></i></span></div>`}).join('')}
+function visible(){return $('missedOnly').checked?Q.filter(q=>st[q.n]&&st[q.n]!==right(q)):Q}
+function grid(){$('grid').innerHTML=visible().map(q=>{const a=st[q.n];const cls=a?(a===right(q)?'ok':'bad'):'';return `<button data-i="${q.n-1}" class="${cls}${q.n-1===cur?' cur':''}" aria-label="Question ${q.n}">${q.n}</button>`}).join('')||'<span class="note">No missed questions yet.</span>'}
+function show(i){cur=i;const q=Q[i];const a=st[q.n];const r=right(q);
+ $('qSec').textContent=q.sec;$('qTitle').textContent='Question '+q.n;$('qText').textContent=q.text;$('qFig').innerHTML=q.fig?graph(q.fig):'';
+ $('opts').className='opts'+(a?' done':'');
+ $('opts').innerHTML=q.opts.map((o,j)=>{const l=L[j];let c='',tag='';if(a){if(l===r){c='ok';tag='Correct answer'}else if(l===a){c='bad';tag='Your answer'}}
+  return `<button class="opt ${c}" data-l="${l}" ${a?'disabled':''}><span class="L">${l}</span><span class="t">${esc(o.t)}${tag?`<span class="tag">${tag}</span>`:''}</span><span class="e">${esc(o.e)}</span></button>`}).join('');
+ const fb=$('fb');if(a){const ok=a===r;fb.className='fb '+(ok?'ok':'bad');fb.textContent=ok?'Correct! Read why each other choice is wrong below.':`Not quite. The correct answer is ${r}. Each choice is explained below.`}else{fb.className='fb';fb.textContent=''}
+ $('redo').hidden=!a;$('prev').disabled=i===0;$('next').disabled=i===Q.length-1;grid();stats()}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[Q[cur].n]=b.dataset.l;save();show(cur)});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+$('prev').onclick=()=>{if(cur>0)show(cur-1);window.scrollTo(0,0)};
+$('next').onclick=()=>{if(cur<Q.length-1)show(cur+1);window.scrollTo(0,0)};
+$('nextUn').onclick=()=>{for(let k=1;k<=Q.length;k++){const j=(cur+k)%Q.length;if(!st[Q[j].n]){show(j);window.scrollTo(0,0);return}}$('msg').textContent='Every question is answered.'};
+$('redo').onclick=()=>{delete st[Q[cur].n];save();$('msg').textContent='';show(cur);const b=$('opts').querySelector('button');if(b)b.focus()};
+$('missedOnly').onchange=grid;
+$('retryMissed').onclick=()=>{const m=Q.filter(q=>st[q.n]&&st[q.n]!==right(q));m.forEach(q=>delete st[q.n]);save();$('missedOnly').checked=false;$('msg').textContent=m.length?`Cleared ${m.length} missed question${m.length>1?'s':''} to try again.`:'Nothing missed to retry.';show(m.length?m[0].n-1:cur)};
+let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Tap again to confirm';setTimeout(()=>{armed=false;$('reset').textContent='Start over'},3000);return}st={};save();armed=false;$('reset').textContent='Start over';$('msg').textContent='Progress cleared.';show(0)};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else{const k=e.key.toUpperCase();const b=[...$('opts').children].find(x=>x.dataset.l===k);if(b)b.click()}});
+show(0);
+}
+</script>
+</body></html>

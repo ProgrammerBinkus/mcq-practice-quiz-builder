@@ -1,0 +1,322 @@
+[
+    {
+        "sec": "Motion in one dimension",
+        "text": "A car moves at a constant 15 m/s for 4.0 s, then speeds up at 2.0 m/s² in the same direction for 5.0 s. What is its total displacement?",
+        "opts": [
+            [
+                "160 m",
+                "First 4 s: 15 × 4 = 60 m. Next 5 s: 15(5) + ½(2)(5²) = 75 + 25 = 100 m. Total = 160 m."
+            ],
+            [
+                "100 m",
+                "This is only the distance during the accelerating part; the 60 m covered at constant speed is missing."
+            ],
+            [
+                "60 m",
+                "This is only the constant-speed part; the 5 s of acceleration also moves the car."
+            ],
+            [
+                "135 m",
+                "This uses 15 × 5 = 75 m for the second part and drops the ½at² term, ignoring that the car speeds up."
+            ],
+            [
+                "185 m",
+                "This uses at² = 50 m instead of ½at² = 25 m for the extra distance from acceleration."
+            ]
+        ],
+        "sort": true
+    },
+    {
+        "sec": "Motion in one dimension",
+        "text": "A cyclist rides 600 m east in 100 s, then 800 m north in 150 s. What is the magnitude of the cyclist's average velocity for the whole trip?",
+        "opts": [
+            [
+                "4.0 m/s",
+                "Displacement = √(600² + 800²) = 1000 m; total time = 250 s; 1000/250 = 4.0 m/s."
+            ],
+            [
+                "5.6 m/s",
+                "1400 m / 250 s is the average speed, which uses total path length, not displacement."
+            ],
+            [
+                "6.0 m/s",
+                "600/100 is only the speed during the first leg."
+            ],
+            [
+                "5.3 m/s",
+                "800/150 is only the speed during the second leg."
+            ],
+            [
+                "10 m/s",
+                "This divides the 1000 m displacement by only the first leg's 100 s instead of the whole 250 s."
+            ]
+        ],
+        "sort": true
+    },
+    {
+        "sec": "Motion in one dimension",
+        "text": "A ball is thrown straight up at 20 m/s. How long until it returns to the launch point?",
+        "opts": [
+            [
+                "4.0 s",
+                "Time to the top is v/g = 20/10 = 2.0 s; the trip down takes the same time, so 4.0 s total."
+            ],
+            [
+                "2.0 s",
+                "That is only the time to reach the top."
+            ],
+            [
+                "8.0 s",
+                "This doubles the round trip again; the ball rises for 2 s and falls for 2 s."
+            ],
+            [
+                "1.0 s",
+                "This would be the time for a 10 m/s launch to reach the top."
+            ],
+            [
+                "20 s",
+                "This divides 20 m/s by 1 instead of by g = 10 m/s²."
+            ]
+        ],
+        "sort": true
+    },
+    {
+        "sec": "Motion in one dimension",
+        "text": "For the ball in the previous question (thrown up at 20 m/s), what is its maximum height?",
+        "opts": [
+            [
+                "20 m",
+                "h = v²/(2g) = 400/20 = 20 m."
+            ],
+            [
+                "40 m",
+                "This uses v²/g and forgets the factor of 2."
+            ],
+            [
+                "10 m",
+                "This is half the correct height; it divides by 4g instead of 2g."
+            ],
+            [
+                "200 m",
+                "This uses v²/2 and leaves out g altogether."
+            ],
+            [
+                "80 m",
+                "This uses v × total time (20 × 4), which assumes the ball keeps its launch speed the whole way."
+            ]
+        ],
+        "sort": true
+    },
+    {
+        "sec": "Motion in one dimension",
+        "text": "A ball is thrown straight upward. While it is still rising and slowing down, what are the directions of its velocity and its acceleration?",
+        "opts": [
+            [
+                "Velocity up, acceleration down",
+                "It moves upward, so velocity is up; gravity always gives a downward acceleration of g."
+            ],
+            [
+                "Velocity up, acceleration up",
+                "An upward acceleration would make the ball speed up as it rises, but it is slowing down."
+            ],
+            [
+                "Velocity down, acceleration down",
+                "The ball is still rising, so its velocity is upward."
+            ],
+            [
+                "Velocity up, acceleration zero",
+                "Gravity acts the whole time, so the acceleration is never zero in flight."
+            ],
+            [
+                "Velocity zero, acceleration down",
+                "Velocity is zero only at the very top, not while the ball is still rising."
+            ]
+        ]
+    },
+    {
+        "sec": "Motion in one dimension",
+        "text": "A stone is dropped from rest and falls for 3.0 s. How far does it fall?",
+        "opts": [
+            [
+                "45 m",
+                "d = ½gt² = ½(10)(3²) = 45 m."
+            ],
+            [
+                "30 m",
+                "30 m/s is the stone's speed after 3 s (gt), not the distance."
+            ],
+            [
+                "90 m",
+                "This uses gt² and forgets the ½."
+            ],
+            [
+                "15 m",
+                "This uses ½gt and forgets to square the time."
+            ],
+            [
+                "5.0 m",
+                "This is only the distance fallen in the first second."
+            ]
+        ],
+        "sort": true
+    },
+    {
+        "sec": "Motion in one dimension",
+        "text": "An object starts from rest with constant acceleration and moves 4.0 m during the first second. How far does it move during the third second (from t = 2 s to t = 3 s)?",
+        "opts": [
+            [
+                "20 m",
+                "4 = ½a(1²) gives a = 8 m/s². x(3) = ½(8)(9) = 36 m and x(2) = 16 m, so the third second covers 20 m."
+            ],
+            [
+                "36 m",
+                "36 m is the total distance after 3 s, not the distance during the third second alone."
+            ],
+            [
+                "12 m",
+                "This assumes distance grows linearly (4 m per second), which is only true at constant speed."
+            ],
+            [
+                "16 m",
+                "16 m is the position at t = 2 s."
+            ],
+            [
+                "8.0 m",
+                "8 m/s² is the acceleration, not a distance."
+            ]
+        ],
+        "sort": true
+    },
+    {
+        "sec": "Motion in one dimension",
+        "text": "Objects A and B start from rest with the same constant acceleration. B accelerates for three times as long as A. Compared with A, how far does B travel?",
+        "opts": [
+            [
+                "9 times as far",
+                "With d = ½at², tripling t multiplies d by 3² = 9."
+            ],
+            [
+                "3 times as far",
+                "That is the ratio of final speeds (v = at), not distances."
+            ],
+            [
+                "27 times as far",
+                "Distance depends on t², not t³."
+            ],
+            [
+                "√3 times as far",
+                "Distance grows faster than time, not slower."
+            ],
+            [
+                "The same distance",
+                "B accelerates longer, so it must go farther."
+            ]
+        ]
+    },
+    {
+        "sec": "Motion in one dimension",
+        "text": "A car moving at 25 m/s brakes uniformly and stops in 50 m. What is the magnitude of its acceleration?",
+        "opts": [
+            [
+                "6.25 m/s²",
+                "v² = 2ad, so a = 25²/(2 × 50) = 625/100 = 6.25 m/s²."
+            ],
+            [
+                "12.5 m/s²",
+                "This uses v²/d and forgets the 2 in v² = 2ad."
+            ],
+            [
+                "0.50 m/s²",
+                "Dividing speed by distance does not give acceleration."
+            ],
+            [
+                "2.0 m/s²",
+                "50/25 has units of seconds, not an acceleration."
+            ],
+            [
+                "25 m/s²",
+                "This confuses the initial speed with the acceleration."
+            ]
+        ],
+        "sort": true
+    },
+    {
+        "sec": "Motion in one dimension",
+        "text": "With the same braking acceleration, how far would the car in the previous question need to stop from 50 m/s?",
+        "opts": [
+            [
+                "200 m",
+                "Stopping distance = v²/(2a) is proportional to v². Doubling v multiplies the distance by 4: 4 × 50 = 200 m."
+            ],
+            [
+                "100 m",
+                "This assumes distance is proportional to speed, but it depends on speed squared."
+            ],
+            [
+                "50 m",
+                "A faster car cannot stop in the same distance with the same braking."
+            ],
+            [
+                "400 m",
+                "This multiplies by 8; doubling speed only multiplies the distance by 2² = 4."
+            ],
+            [
+                "71 m",
+                "This multiplies by √2; distance grows with v², not √v."
+            ]
+        ],
+        "sort": true
+    },
+    {
+        "sec": "Motion in one dimension",
+        "text": "An elevator is moving downward at 8.0 m/s. Two seconds later it is still moving downward, at 2.0 m/s. What is its average acceleration?",
+        "opts": [
+            [
+                "3.0 m/s², upward",
+                "Taking up as positive, Δv = (−2) − (−8) = +6 m/s over 2 s, so a = +3 m/s² (upward). It slows a downward motion, so it points up."
+            ],
+            [
+                "3.0 m/s², downward",
+                "A downward acceleration would make a downward-moving elevator speed up, but it is slowing."
+            ],
+            [
+                "5.0 m/s², downward",
+                "This adds the speeds (8 + 2 = 10) instead of subtracting them, and gets the direction wrong."
+            ],
+            [
+                "5.0 m/s², upward",
+                "The change in velocity is 6 m/s, not 10 m/s."
+            ],
+            [
+                "4.0 m/s², downward",
+                "This divides only the initial speed by the time and gets the direction wrong."
+            ]
+        ]
+    },
+    {
+        "sec": "Motion in one dimension",
+        "text": "Which of the following situations is possible?",
+        "opts": [
+            [
+                "An object has zero velocity at an instant but a nonzero acceleration.",
+                "A ball at the top of its flight is momentarily at rest, but gravity still accelerates it at g."
+            ],
+            [
+                "An object moves with constant velocity while its acceleration is nonzero.",
+                "Any nonzero acceleration changes the velocity, so the velocity could not stay constant."
+            ],
+            [
+                "An object speeds up while its acceleration is zero.",
+                "Speeding up means velocity changes, which requires an acceleration."
+            ],
+            [
+                "An object moves in a circle at constant speed with zero acceleration.",
+                "Turning changes the direction of velocity, which requires a (centripetal) acceleration."
+            ],
+            [
+                "An object has a constant nonzero acceleration, but its velocity never changes.",
+                "A nonzero acceleration always changes the velocity over time."
+            ]
+        ]
+    }
+]

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="__SEARCH__">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f14);--ink:light-dark(#0b0b10,#eef0f4);--soft:light-dark(#f2f3f6,#1a1d25);--line:light-dark(#d9dbe1,#2c303b);--acc:#2747d6;--ok:light-dark(#0f8a4f,#3ccf86);--bad:light-dark(#d2352b,#ff6b5e);--okbg:light-dark(#e3f5ec,#123222);--badbg:light-dark(#fde7e5,#3a1614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--acc);color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding-block:22px 18px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0;font-weight:800}
+header p{margin:6px 0 0;font-size:15px;opacity:.9}
+.stats{display:flex;gap:22px;font-size:14px}
+.stats b{display:block;font-size:28px;line-height:1.1;font-weight:800}
+</style>
+<header><div class="wrap"><div><h1>__TITLE__</h1><p>__SUBTITLE__</p></div>
+<div class="stats"><div><b id="sScore">0</b>points</div><div><b id="sDone">0/__N__</b>answered</div><div><b id="sPct">–</b>score</div></div></div></header>
+<style>
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;padding-block:22px 40px}
+@media(max-width:860px){main.wrap{grid-template-columns:minmax(0,1fr)}}
+.sec{font-size:13px;font-weight:600;color:var(--acc);margin:0 0 4px}
+:root[data-theme=dark] .sec{color:#8fa3ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sec{color:#8fa3ff}}
+h2{margin:0 0 10px;font-size:22px;font-weight:800}
+.qtext{font-size:18px;margin:0 0 14px;max-width:70ch}
+figure{margin:0 0 16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:520px}
+figcaption{font-size:14px;font-weight:600;margin-bottom:4px}
+figure svg{display:block;width:100%;height:auto}
+.opts{display:grid;gap:8px;margin:0 0 14px}
+.opt{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--soft);min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt .L{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-weight:800;background:var(--bg)}
+.opt .t{padding-top:4px;font-weight:600}
+.opt .e{grid-column:2;font-size:15px;font-weight:400;line-height:1.45;display:none}
+.opt:disabled{cursor:default}
+.done .opt .e{display:block}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .L{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .L{background:var(--bad);color:#fff}
+.tag{font-size:12px;font-weight:800;margin-left:8px;color:var(--ok)}.opt.bad .tag{color:var(--bad)}
+.fb{font-weight:700;padding:10px 14px;border-radius:8px;margin-bottom:12px;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}.fb.bad{display:block;background:var(--badbg);color:var(--bad)}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav button,.side .row button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;font-weight:600}
+.nav button.pri{background:var(--ink);color:var(--bg)}
+.nav button:disabled{opacity:.4;cursor:default}
+#redo{border-color:var(--bad);color:var(--bad)}
+.side h3{margin:0 0 8px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:5px}
+.grid button{height:40px;border-radius:7px;border:1px solid var(--line);background:var(--soft);font-size:13px;font-weight:600;padding:0}
+.grid button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.grid button.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.grid button.cur{outline:3px solid var(--acc);outline-offset:1px}
+.topics{margin-top:18px;display:grid;gap:6px;font-size:14px}
+.topics div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.side label{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:15px;min-height:32px}
+.side input{width:20px;height:20px}
+.side .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.note{font-size:14px;opacity:.75}
+</style>
+<main class="wrap">
+<section>
+<p class="sec" id="qSec"></p>
+<h2 id="qTitle">Question 1</h2>
+<p class="qtext" id="qText"></p>
+<div id="qFig"></div>
+<div class="fb" id="fb"></div>
+<div class="opts" id="opts"></div>
+<div class="nav"><button id="prev">← Previous</button><button id="next" class="pri">Next →</button><button id="nextUn">Next unanswered</button><button id="redo" hidden>Redo this question</button></div>
+</section>
+<aside class="side">
+<h3>Questions</h3>
+<div class="grid" id="grid"></div>
+<label><input type="checkbox" id="missedOnly"> Show only missed questions</label>
+<div class="row"><button id="retryMissed">Retry missed</button><button id="reset">Start over</button></div>
+<p class="note" id="msg"></p>
+<h3 style="margin-top:18px">By topic</h3>
+<div class="topics" id="topics"></div>
+</aside>
+</main>
+<script>
+{
+const Q=__DATA__;
+const KEY='__KEY__';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+let cur=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const L='ABCDE';
+const right=q=>L[q.opts.findIndex(o=>o.c)];
+function graph(f){
+ const W=480,H=260,ml=50,mr=16,mt=12,mb=40,pw=W-ml-mr,ph=H-mt-mb;
+ const X=x=>ml+x/f.xmax*pw, Y=y=>mt+(f.ymax-y)/(f.ymax-f.ymin)*ph;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(f.title)}">`;
+ for(let x=0;x<=f.xmax+1e-9;x+=f.xs)s+=`<line x1="${X(x)}" y1="${mt}" x2="${X(x)}" y2="${mt+ph}" stroke="var(--line)"/><text x="${X(x)}" y="${Y(f.ymin)+18}" font-size="13" text-anchor="middle" fill="currentColor">${x}</text>`;
+ for(let y=f.ymin;y<=f.ymax+1e-9;y+=f.ys)s+=`<line x1="${ml}" y1="${Y(y)}" x2="${ml+pw}" y2="${Y(y)}" stroke="var(--line)"/><text x="${ml-8}" y="${Y(y)+4}" font-size="13" text-anchor="end" fill="currentColor">${y}</text>`;
+ s+=`<line x1="${ml}" y1="${Y(0)}" x2="${ml+pw}" y2="${Y(0)}" stroke="currentColor" stroke-width="1.5"/><line x1="${ml}" y1="${mt}" x2="${ml}" y2="${mt+ph}" stroke="currentColor" stroke-width="1.5"/>`;
+ s+=`<polyline points="${f.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/>`;
+ s+=`<text x="${ml+pw/2}" y="${H-4}" font-size="13" text-anchor="middle" fill="currentColor">${esc(f.xl)}</text><text x="14" y="${mt+ph/2}" font-size="13" text-anchor="middle" fill="currentColor" transform="rotate(-90 14 ${mt+ph/2})">${esc(f.yl)}</text></svg>`;
+ return `<figure><figcaption>${esc(f.title)}</figcaption>${s}</figure>`}
+function stats(){const v=Object.keys(st);const c=v.filter(n=>st[n]===right(Q[n-1])).length;$('sScore').textContent=c;$('sDone').textContent=v.length+'/'+Q.length;$('sPct').textContent=v.length?Math.round(100*c/v.length)+'%':'–';
+ const secs=[...new Set(Q.map(q=>q.sec))];
+ $('topics').innerHTML=secs.map(s=>{const qs=Q.filter(q=>q.sec===s);const a=qs.filter(q=>st[q.n]);const c=a.filter(q=>st[q.n]===right(q)).length;return `<div><span>${esc(s)}</span><b>${c}/${qs.length}</b><span class="bar"><i style="width:${100*c/qs.length}%"></i></span></div>`}).join('')}
+function visible(){return $('missedOnly').checked?Q.filter(q=>st[q.n]&&st[q.n]!==right(q)):Q}
+function grid(){$('grid').innerHTML=visible().map(q=>{const a=st[q.n];const cls=a?(a===right(q)?'ok':'bad'):'';return `<button data-i="${q.n-1}" class="${cls}${q.n-1===cur?' cur':''}" aria-label="Question ${q.n}">${q.n}</button>`}).join('')||'<span class="note">No missed questions yet.</span>'}
+function show(i){cur=i;const q=Q[i];const a=st[q.n];const r=right(q);
+ $('qSec').textContent=q.sec;$('qTitle').textContent='Question '+q.n;$('qText').textContent=q.text;$('qFig').innerHTML=q.fig?graph(q.fig):'';
+ $('opts').className='opts'+(a?' done':'');
+ $('opts').innerHTML=q.opts.map((o,j)=>{const l=L[j];let c='',tag='';if(a){if(l===r){c='ok';tag='Correct answer'}else if(l===a){c='bad';tag='Your answer'}}
+  return `<button class="opt ${c}" data-l="${l}" ${a?'disabled':''}><span class="L">${l}</span><span class="t">${esc(o.t)}${tag?`<span class="tag">${tag}</span>`:''}</span><span class="e">${esc(o.e)}</span></button>`}).join('');
+ const fb=$('fb');if(a){const ok=a===r;fb.className='fb '+(ok?'ok':'bad');fb.textContent=ok?'Correct! Read why each other choice is wrong below.':`Not quite. The correct answer is ${r}. Each choice is explained below.`}else{fb.className='fb';fb.textContent=''}
+ $('redo').hidden=!a;$('prev').disabled=i===0;$('next').disabled=i===Q.length-1;grid();stats()}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[Q[cur].n]=b.dataset.l;save();show(cur)});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+$('prev').onclick=()=>{if(cur>0)show(cur-1);window.scrollTo(0,0)};
+$('next').onclick=()=>{if(cur<Q.length-1)show(cur+1);window.scrollTo(0,0)};
+$('nextUn').onclick=()=>{for(let k=1;k<=Q.length;k++){const j=(cur+k)%Q.length;if(!st[Q[j].n]){show(j);window.scrollTo(0,0);return}}$('msg').textContent='Every question is answered.'};
+$('redo').onclick=()=>{delete st[Q[cur].n];save();$('msg').textContent='';show(cur);const b=$('opts').querySelector('button');if(b)b.focus()};
+$('missedOnly').onchange=grid;
+$('retryMissed').onclick=()=>{const m=Q.filter(q=>st[q.n]&&st[q.n]!==right(q));m.forEach(q=>delete st[q.n]);save();$('missedOnly').checked=false;$('msg').textContent=m.length?`Cleared ${m.length} missed question${m.length>1?'s':''} to try again.`:'Nothing missed to retry.';show(m.length?m[0].n-1:cur)};
+let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Tap again to confirm';setTimeout(()=>{armed=false;$('reset').textContent='Start over'},3000);return}st={};save();armed=false;$('reset').textContent='Start over';$('msg').textContent='Progress cleared.';show(0)};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else{const k=e.key.toUpperCase();const b=[...$('opts').children].find(x=>x.dataset.l===k);if(b)b.click()}});
+show(0);
+}
+</script>
+</body></html>
